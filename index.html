@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cambio · Strategy lab</title>
+<style>
+:root{--ink:#17382f;--forest:#0d493b;--accent:#b84032;--dim:#566960;--line:#d7ded4;--bg:#f4f4ec;--light:#e9f1e5;--gold:#ffdb84;--paper:#fffffa;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;font-weight:600;padding:0}button:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d88e21;outline-offset:2px}
+body{min-height:100vh}header{background:var(--forest);color:white}header>div,.wrap{max-width:1176px;margin:auto;padding:0 36px}header>div,.row,.between,nav,.actions,.stats{display:flex;align-items:center;gap:14px}.between,header>div{justify-content:space-between}header>div{min-height:78px}.brand{display:flex;align-items:center;font:bold 31px Georgia;letter-spacing:-1.2px;gap:10px}.brand svg{width:37px}.brand small{letter-spacing:1.65px;font:600 10px/1.15 -apple-system,Arial,sans-serif;letter-spacing:1.6px;color:var(--gold);border-left:1px solid #ffffff55;margin-left:3px;padding-left:12px}
+nav{gap:6px}nav button{padding:10px 16px;color:#d8e8de;border-radius:7px;font-size:14px}nav button:hover{background:#ffffff14}nav button.active{background:#ffffff;color:var(--forest)}
+h1,h2,h3,.figure{font-family:Georgia,serif;line-height:1.13;letter-spacing:-.03em;font-weight:normal}h1{font-size:clamp(32px,4vw,46px)}h2{font-size:28px}h3{font-size:22px}.intro{margin:34px 0 24px}.intro p{margin-top:7px;color:var(--dim)}.label,th{font-size:11px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase;color:var(--dim)}.label{display:block}.link{font-size:13px;color:var(--forest);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#709487}
+.btn,.primary,select,input{background:var(--paper);border:1px solid #bccbc2;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:550}.primary{background:var(--forest);color:white;border-color:var(--forest);padding:12px 19px}.btn:hover,.primary:hover,.link:hover{filter:brightness(.92)}.actions{gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.27fr);gap:20px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.panel,.felt{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:24px;min-width:0}.felt{background:radial-gradient(ellipse at 40% 0,#226550,#124a3b);color:#fff;border:0}.felt .label,.felt .note{color:#d0e2d7}.felt .link{color:#fff}.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 18px;text-align:center}.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px auto 0;width:min(100%,177px)}.piles{display:flex;align-items:center;flex-direction:column;gap:10px;border-left:1px solid #ffffff30}.piles>div{width:min(100%,84px)}.piles .card{margin-top:6px}.card{position:relative;aspect-ratio:.765;width:100%;border-radius:8px;background:#fffcf4;color:#172f29;box-shadow:0 3px 0 #d8d6c7,0 5px 11px #0a2d2990;display:flex;align-items:center;justify-content:center;font:bold 39px Georgia;border:1px solid transparent;transition:transform .12s}.card:hover,.smallcard:hover{transform:translateY(-3px)}.card .pip{position:absolute;font:bold 18px Georgia;top:6%;left:9%}.card .end{top:auto;left:auto;bottom:6%;right:9%;transform:rotate(180deg)}.back{background:repeating-linear-gradient(45deg,#275744 0 3px,#396b57 3px 4px),#285444;border:3px solid #fffceb;box-shadow:inset 0 0 0 2px #2c5f50,inset 0 0 0 3px #ffffff80,0 3px 0 #d8d6c7,0 4px 8px #0a2d2990;color:#fffaf0;font-weight:400;font-style:italic;font-size:31px}
+.empty{color:#ffffffc4;border:1px dashed #ffffff77;background:#0001;box-shadow:none;font:500 25px Arial}.red{color:var(--accent)}.note,.helper,small{color:var(--dim);font-size:13px;line-height:1.5}.helper{margin-top:14px}.stats{justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:17px}.felt .stats{border-color:#ffffff38}.figure{display:block;font-size:30px;margin-top:3px;font-variant-numeric:tabular-nums}.callout{background:var(--light);border-radius:11px;padding:18px;margin:0 0 19px}.callout h2{margin:5px 0 7px;color:var(--forest);font-size:30px}.callout p{font-size:14px}.callout .label{color:var(--forest)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}td,th{padding:11px 5px;border-bottom:1px solid var(--line)}th{letter-spacing:.65px;font-size:10px}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tbody tr:last-child td{border:0}.best{font-weight:700;color:var(--forest)}.best td:first-child:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px;width:7px;height:7px;border-radius:100%;background:#28785b}.minor{margin:18px 0 7px}details{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}summary{cursor:pointer;font-weight:600;font-size:14px}summary+p,summary+div{margin-top:12px}.countgrid,.picker{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;margin:14px 0}.count{border-radius:6px;background:#f0f2eb;padding:6px 0;text-align:center;font-size:12px}.count b{display:block;font:600 15px Georgia}.count span{display:block;font-size:11px}.count em{display:block;height:4px;background:#398368;margin:6px auto;border-radius:10px}.seats{padding:11px 0;border-bottom:1px solid var(--line)}.smallcard,.picker button{border-radius:6px;padding:6px;line-height:1.4;border:1px solid #bdcabe;min-width:40px;background:white;font:600 16px/1.45 Georgia}.smallcard{min-width:44px;height:45px}.seats .actions{gap:5px}.seats .label{flex-shrink:0}.pile{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.pile span{font:600 14px Georgia;background:#edf0e8;border-radius:4px;padding:5px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:17px 0}.settings label{font-size:13px;font-weight:550}.settings input,.settings select{width:100%;margin-top:5px;min-width:0}.checks{display:flex;gap:7px;align-items:center;margin-top:7px;font-size:14px}.checks input{accent-color:var(--forest);height:16px;width:16px}.wide{width:100%;margin-top:15px}.alert{color:#8b301c;background:#ffebdb;padding:16px;border-radius:8px}.guide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guide p,.guide li{margin-top:10px;font-size:14px}.guide h3{margin-top:20px}.guide ul{padding-left:19px}.guide .label{margin-bottom:10px}footer.wrap{display:flex;justify-content:space-between;margin:30px auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}dialog{border:1px solid var(--line);border-radius:16px;padding:24px;width:min(94%,720px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#09291fe0}.picker button{min-width:0;padding:10px 0}.picker button:disabled{color:#8f968e;background:#e1e5df;text-decoration:line-through}.picker button.chosen{background:#ffdfa1;border-color:#ab8641}.picker button:enabled:hover{background:#e7eddd}.scroll{overflow-x:auto}.runNote{margin:10px 0}.loading{padding:38px 0;text-align:center}.pill{font-size:12px;background:#edeedf;padding:6px 10px;border-radius:7px;display:inline-block}.footspace{margin-top:18px}.muted{opacity:.72}.tablehead{margin-top:5px}.tablehead h3{font-size:21px}hr{border:none;border-top:1px solid var(--line);margin:20px 0}#result{min-width:0}.progress{height:5px;border-radius:5px;background:#d1ded4;margin-top:15px;overflow:hidden}.progress i{display:block;height:100%;background:var(--forest);width:40%;animation:slide 1.3s infinite alternate}@keyframes slide{to{transform:translateX(150%)}}
+@media(max-width:920px){header>div,.wrap{padding:0 18px}.panel,.felt{padding:17px}.grid{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}nav button{padding:9px 10px}.countgrid{gap:3px}.count span{font-size:10px}.card{font-size:32px}.smallcard{min-width:36px}.seats{gap:4px}.settings{gap:9px}.stats .label{font-size:10px;letter-spacing:.6px}}
+@media(max-width:760px){header>div{flex-direction:column;align-items:start;gap:9px;padding-top:14px;padding-bottom:11px}nav{width:100%;justify-content:space-between;gap:2px}nav button{padding:8px 9px;font-size:13px}.brand{font-size:26px}.brand svg{width:30px}.grid,.guide{grid-template-columns:1fr}.intro{margin:22px 0 18px;align-items:start;flex-direction:column;gap:13px}.intro p{font-size:14px}.board{gap:8px}.stack{gap:14px}.picker{grid-template-columns:repeat(7,1fr);gap:4px}.picker button{font-size:15px}.wrap{padding:0 13px}.countgrid{grid-template-columns:repeat(7,1fr)}td,th{padding:10px 3px}td{font-size:13px}.callout h2{font-size:26px}.callout{padding:13px}.slots{max-width:160px}.piles>div{width:75px}.seats .label{letter-spacing:.6px}.panel{padding:15px}.figure{font-size:26px}.stats{flex-wrap:wrap}dialog{padding:16px}footer{gap:10px}.guide .panel{break-inside:avoid}select,input{padding:8px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.note{font-size:12px}}
+@media print{header,footer,.intro button,.actions,.noprint{display:none!important}.guide{display:block}.guide .panel{margin-bottom:12px;break-inside:avoid}body{background:white}.wrap{padding:0}.panel{padding:12px}}
+.arenaBar{display:grid;grid-template-columns:122px 1fr 65px;gap:10px;align-items:center;margin:12px 0;font-size:14px;font-variant-numeric:tabular-nums}.arenaBar div{background:#ebefe8;border-radius:3px;height:11px}.arenaBar i{height:100%;display:block;border-radius:3px}.arenaBar strong{text-align:right}.seatGrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));margin:20px 0 10px}.seatGrid .figure{font-size:24px}.seatGrid>div{border-left:3px solid #9ab4a2;padding-left:9px}
+@media(max-width:1010px){nav button{padding:8px;font-size:13px}nav{gap:1px}.brand small{display:none}}
+@media(max-width:820px){header>div{flex-direction:column;align-items:start;gap:8px;padding-top:12px;padding-bottom:10px}nav{width:100%;justify-content:space-between}.brand small{display:block}}
+@media(max-width:560px){nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{padding:7px 2px;font-size:12px;line-height:1.3}header>div{padding-left:12px;padding-right:12px}.arenaBar{grid-template-columns:100px 1fr 55px;font-size:13px}.seatGrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><div><div class="brand"><svg viewBox="0 0 44 45" aria-hidden="true"><rect x="5" y="6" width="24" height="34" rx="4" transform="rotate(-14 17 23)" fill="#ffdc86"/><rect x="15" y="5" width="24" height="34" rx="4" stroke="#104638" stroke-width="2" transform="rotate(12 27 22)" fill="#fffef6"/><path d="M28 12L33 23L25 31L21 20Z" fill="#ba4130"/></svg>Cambio<small>STRATEGY<br>LAB</small></div><nav></nav></div></header>
+<main class="wrap" id="main"></main><footer class="wrap"><span>Calder’s house rules · v3.0</span><span>Offline · No data leaves this file</span></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<script id="engine">/* Cambio paired Monte Carlo model. No imports, timers or network. */
+(function (root) {
+  'use strict';
+  const ranks = 'A 2 3 4 5 6 7 8 9 10 J Q K'.split(' ');
+  const ids = ranks.flatMap(r => [...'CDHS'].map(s => r + s));
+  const deck = ids.map((_,i) => i);
+  const rank = i => i >> 2;
+  const pts = deck.map(i => i === 49 || i === 50 ? -1 : Math.min(10,rank(i)+1));
+  const sum = a => a.reduce((s,i) => s+pts[i],0);
+  const fail = msg => {throw new Error(msg)};
+  const num = (v,min,max,what,whole=true) => {
+    if(!Number.isFinite(v) || (whole && !Number.isInteger(v)) || v < min || v > max)
+      fail('Invalid '+what);
+    return v;
+  };
+  // Each trial has one deal stream and counter-based race draws indexed by action.
+  function mix(x) {
+    x = Math.imul(x ^ (x>>>16),0x7feb352d);
+    x = Math.imul(x ^ (x>>>15),0x846ca68b);
+    return (x ^ (x>>>16)) >>> 0;
+  }
+  function shuffled(cards,seed) {
+    const a=cards.slice();
+    for(let i=a.length-1;i>0;--i) {
+      const j=Math.floor(mix(seed+=0x9e3779b9)/4294967296*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  function setup(opts,conditional) {
+    const o={n:5000,seed:42,players:4,speed:1,threshold:8,ownRequired:false,
+             optional:false,oppKnows:2,newThreshold:3,...opts,conditional};
+    num(o.n,1,10000000,'trial count');
+    num(o.seed,-2147483648,4294967295,'seed');
+    num(o.speed,0,10000,'relative speed',false);
+    num(o.threshold,-10,100,'call threshold',false);
+    num(o.newThreshold,-10,100,'revised call threshold',false);
+    num(o.oppKnows,0,4,'known opponent slots');
+    o.known=[]; o.pile=[];
+    if(conditional) {
+      if(!Array.isArray(o.opponents)) fail('Provide opponent grids');
+      o.players=1+o.opponents.length;
+      const used=new Set();
+      const parse = id => {
+        const i=ids.indexOf(id);
+        if(i===-1) fail('Invalid card '+id);
+        if(used.has(i)) fail('Duplicate card '+id);
+        used.add(i); return i;
+      };
+      o.known=[o.hero,...o.opponents].map(a=>{
+        if(!Array.isArray(a)||a.length>4) fail('Provide 0–4 slots per hand');
+        return a.map(id=>id===null ? -1 : parse(id));
+      });
+      o.pile=(o.dead||[]).map(parse);
+      if(o.top!=null) o.pile.push(parse(o.top));
+      else if(o.pile.length) fail('Provide a top discard with dead cards');
+      o.remaining=deck.filter(i=>!used.has(i));
+      if(o.known.flat().filter(i=>i<0).length>o.remaining.length) fail('Too few cards for unknown slots');
+    } else o.remaining=deck;
+    num(o.players,2,6,'seat count');
+    return o;
+  }
+  function deal(o,seed) {
+    const stock=shuffled(o.remaining,seed);
+    const hands=o.conditional ? o.known.map(a=>a.map(i=>i<0?stock.pop():i)) :
+      Array.from({length:o.players},()=>[stock.pop(),stock.pop(),stock.pop(),stock.pop()]);
+    const pile=o.conditional ? o.pile.slice() : [stock.pop()];
+    return {hands,pile,stock,start:o.conditional?0:mix(seed^0x865ccc4e)%o.players,seed};
+  }
+  function state(o,d,policy) {
+    const s={o,policy,hands:d.hands.map(a=>a.slice()),stock:d.stock.slice(),pile:d.pile.slice(),
+      vis:new Uint8Array(52),unseen:52,points:318,low:22,counts:new Uint8Array(13).fill(4),
+      all:(1<<o.players)-1,caller:-1,turns:0,actions:0,matches:0,seed:d.seed,
+      finalLeft:0,offered:0};
+    if(o.arena){
+      s.views=Array.from({length:o.players},()=>({counts:new Uint8Array(13).fill(4),unseen:52}));
+      s.plan=policy>=9?o.plans[policy-9]:null;
+    }
+    for(const i of s.pile) reveal(s,i,s.all);
+    s.hands.forEach((a,p)=>a.forEach((i,k)=>{
+      if(o.conditional && o.known[p][k]>=0) reveal(s,i,1);
+      if((!p && !o.conditional && k<2) || (p && k<(o.conditional ? o.oppKnows : 2)))
+        reveal(s,i,1<<p);
+    }));
+    return s;
+  }
+  // Knowledge follows identities as cards move. In the arena every seat has its own observation history.
+  function reveal(s,i,mask) {
+    if((mask&1) && !(s.vis[i]&1)) {
+      --s.unseen; s.points-=pts[i]; s.low-=+(pts[i]<=5); --s.counts[rank(i)];
+    }
+    if(s.views){
+      let added=mask&~s.vis[i];
+      while(added){
+        const flag=added&-added, view=s.views[31-Math.clz32(flag)];
+        --view.unseen; --view.counts[rank(i)]; added^=flag;
+      }
+    }
+    s.vis[i]|=mask;
+  }
+  // 0–2 reproduce v1. 3–5 are matched controls and the new strategy.
+  // 6–8 isolate call estimation, all non-call counting, and future matches.
+  const revised=(s,p=0)=>s.o.arena?(p!==0||s.policy!==0):!p&&(s.policy===3||s.policy===4||s.policy===5||s.policy===8);
+  function mean(s,p) {
+    if(p || !s.policy || !s.unseen || revised(s) || s.policy===6) return 318/52;
+    if(s.policy===1) return (s.low*(58/22)+(s.unseen-s.low)*(260/30))/s.unseen;
+    return s.points/s.unseen;
+  }
+  function value(s,p,i,m) { return s.vis[i]&(1<<p) ? pts[i] : m; }
+  function estimate(s,p) {
+    const m=!p&&s.policy===6&&s.unseen?s.points/s.unseen:!p&&s.policy===7?318/52:mean(s,p);
+    let t=0; for(const i of s.hands[p]) t+=value(s,p,i,m);
+    return t;
+  }
+  function freq(s,p,r) {
+    if(s.views && revised(s,p))return s.views[p].counts[r]/(s.views[p].unseen||1);
+    if(p || !s.policy || !s.unseen || s.policy===3 || s.policy===6) return 1/13;
+    if(s.policy!==1) return s.counts[r]/s.unseen;
+    const lo=s.low/s.unseen;
+    return r<5 ? lo*4/22 : r<12 ? (1-lo)*4/30 : lo*2/22+(1-lo)*2/30;
+  }
+  const weight=(s,p)=>p ? 1 : s.o.speed;
+  function matching(s,p,r,skip) {
+    let best=-1,save=0;
+    const a=s.hands[p];
+    for(let k=0;k<a.length;k++) {
+      const i=a[k];
+      if(k!==skip && (s.vis[i]&(1<<p)) && rank(i)===r && pts[i]>save) {
+        best=k; save=pts[i];
+      }
+    }
+    return best;
+  }
+  function race(s,card) {
+    const r=rank(card),bids=[];
+    let total=0;
+    for(let p=0;p<s.hands.length;p++) if(p!==s.caller && weight(s,p)>0) {
+      const k=matching(s,p,r,-1);
+      if(k>=0) {
+        if(!p) s.offered++;
+        total+=weight(s,p);
+        bids.push([p,k,total]);
+      }
+    }
+    if(!total) return;
+    const dart=mix(s.seed^Math.imul(s.actions,0x911da341)^0x619c9285)/4294967296*total;
+    for(const [p,k,end] of bids) if(dart<end) {
+      const [toss]=s.hands[p].splice(k,1);
+      s.pile.push(toss); reveal(s,toss,s.all);
+      if(!p) ++s.matches;
+      return;
+    }
+  }
+  // Local heuristic gives credit for a possible immediate self-match.
+  // Ignore contested bids while choosing, but resolve them in actual play.
+  function bonus(s,p,card,k) {
+    if(!weight(s,p)) return 0;
+    const a=s.hands[p];
+    if(k<0 || (s.vis[a[k]]&(1<<p))) {
+      const r=rank(k<0?card:a[k]),j=matching(s,p,r,k);
+      return Math.max(j<0?0:pts[a[j]],k>=0 && rank(card)===r ? pts[card] : 0);
+    }
+    let ev=0,checked=0;
+    for(let j=-1;j<a.length;j++) {
+      const i=j<0 ? card : a[j];
+      if(j>=0 && (!(s.vis[i]&(1<<p)) || j===k)) continue;
+      const r=rank(i);
+      if(checked&(1<<r)) continue;
+      checked|=1<<r;
+      const best=matching(s,p,r,k);
+      const save=Math.max(best<0 ? 0 : pts[a[best]],rank(card)===r ? pts[card] : 0);
+      ev+=save*freq(s,p,r);
+    }
+    return ev;
+  }
+  // Each seat’s revised strategy. These are decision weights, not estimates
+  // of final score. This function is called only for observed cards.
+  function worth(s,c,p=0) {
+    const v=pts[c];
+    if(!weight(s,p) || v<=0 || s.policy===8)return v;
+    // The control knows how many identities remain, but not their ranks.
+    // Each of the other three copies has unseen/51 chance under this prior.
+    const copies=s.policy===3?3*s.unseen/51:(s.views?s.views[p]:s).counts[rank(c)];
+    const plan=!p&&!s.plan?.duel?s.plan:null;
+    // Baseline fades by turn number. Challenger keeps the rank discount
+    // until the final round, when every player uses the same time factor.
+    const time=s.caller<0?(plan?1:Math.max(.25,1-s.actions/(6*s.o.players))):(s.finalLeft-1)/12;
+    const factor=plan?.ranks ? [0,0,0,.35,.35,.35,.45,.45,.75,.75,.55,.55,.40][rank(c)]:(v>=7?.5:.1);
+    return v*Math.pow(1-time*factor,copies);
+  }
+  function matchCredit(s,card,k,p=0){
+    if(!weight(s,p))return 0;
+    const a=s.hands[p];
+    // Credit removal of just one positive card, valued on the same scale
+    // as replacement. Actual race and powers are always handled by action().
+    const saving=r=>{
+      const j=matching(s,p,r,k);
+      return Math.max(0,j<0?0:worth(s,a[j],p),k>=0&&r===rank(card)?worth(s,card,p):0);
+    };
+    if(k<0||s.vis[a[k]]&(1<<p))return saving(rank(k<0?card:a[k]));
+    let ev=0,seen=0;
+    for(let j=-1;j<a.length;j++){
+      const i=j<0?card:a[j];
+      if(j>=0&&!(s.vis[i]&(1<<p)))continue;
+      const r=rank(i);
+      if(seen&(1<<r))continue;
+      seen|=1<<r;
+      ev+=saving(r)*freq(s,p,r);
+    }
+    return ev;
+  }
+  function revisedChoice(s,card,stock,p){
+    const a=s.hands[p],m=318/52;
+    let k=-1,best=stock?matchCredit(s,card,-1,p):s.caller>=0?4:6;
+    const base=worth(s,card,p),r=rank(card);
+    if(stock&&(r===8||r===9)){
+      // Approximate swap value before learning anything from the power.
+      let high=-Infinity,low=Infinity;
+      for(const i of a)high=Math.max(high,value(s,p,i,m));
+      for(let q=0;q<s.hands.length;q++)if(q!==p&&q!==s.caller)
+        for(const i of s.hands[q])low=Math.min(low,value(s,p,i,m));
+      if(Number.isFinite(high-low))best+=r===8?high-low:Math.max(0,high-low)+1;
+    }
+    for(let j=0;j<a.length;j++){
+      const i=a[j],outgoing=(s.vis[i]&(1<<p))?worth(s,i,p):m;
+      const gain=outgoing-base+matchCredit(s,card,j,p);
+      if(gain>best+1e-10){best=gain;k=j}
+    }
+    return k;
+  }
+  function choice(s,p,card,stock) {
+    if(revised(s,p))return revisedChoice(s,card,stock,p);
+    const a=s.hands[p],m=mean(s,p);
+    // Pass up top discard unless projected gain exceeds two points.
+    let k=-1,best=stock ? bonus(s,p,card,-1) : 2;
+    for(let j=0;j<a.length;j++) {
+      const gain=value(s,p,a[j],m)-pts[card]+bonus(s,p,card,j);
+      if(gain>best+1e-10) {best=gain; k=j;}
+    }
+    return k;
+  }
+  function peek(s,p,own) {
+    for(let d=0;d<s.hands.length;d++) {
+      const q=(p+d)%s.hands.length;
+      if((p===q)!==own || q===s.caller) continue;
+      for(const i of s.hands[q]) if(!(s.vis[i]&(1<<p))) { reveal(s,i,1<<p); return; }
+    }
+  }
+  function swap(s,p,ten) {
+    // Maximize own expected reduction over all allowed pairs. A non-hero
+    // exchange ties a within-hand exchange for this actor (zero own gain).
+    const m=mean(s,p),a=s.hands[p];
+    let high=-Infinity,low=Infinity,x=-1,y=-1,q=-1;
+    const others=[];
+    for(let j=0;j<a.length;j++) {
+      // In swaps prefer to give away an unmatchable unknown, even over a known ten.
+      const v=value(s,p,a[j],revised(s,p)?m+4:m);
+      if(v>high) {high=v;x=j;}
+    }
+    for(let d=1;d<s.hands.length;d++) {
+      const u=(p+d)%s.hands.length;
+      if(u===s.caller) continue;
+      const b=s.hands[u];
+      for(let j=0;j<b.length;j++) {
+        const v=value(s,p,b[j],m);
+        if(v<low) {low=v;y=j;q=u;}
+        if(others.length<2) others.push([u,j]);
+        else if(others[1][0]===others[0][0] && u!==others[0][0]) others[1]=[u,j];
+      }
+    }
+    if(ten && high<=low) {
+      if(s.o.optional) return;
+      if(!s.o.ownRequired) {
+        if(others.length===2) {
+          const [[u,i],[v,j]]=others;
+          [s.hands[u][i],s.hands[v][j]]=[s.hands[v][j],s.hands[u][i]];
+          return;
+        }
+        if(a.length>=2) { [a[0],a[1]]=[a[1],a[0]]; return; }
+      }
+    }
+    if(x>=0 && q>=0) [a[x],s.hands[q][y]]=[s.hands[q][y],a[x]];
+  }
+  function action(s,p) {
+    const a=s.hands[p];
+    if(!a.length) return;
+    ++s.actions;
+    let card=s.pile[s.pile.length-1],k=card===undefined?-1:choice(s,p,card,false);
+    if(k>=0) s.pile.pop();
+    else {
+      card=s.stock.pop(); reveal(s,card,1<<p);
+      k=choice(s,p,card,true);
+    }
+    const discard=k<0 ? card : a[k];
+    if(k>=0) a[k]=card;
+    s.pile.push(discard); reveal(s,discard,s.all);
+    race(s,discard);
+    if(k>=0) return;
+    const r=rank(card)+1;
+    if(r===7 || r===10) peek(s,p,true);
+    if(r===8 || r===10) peek(s,p,false);
+    if(r===9 || r===10) swap(s,p,r===10);
+  }
+  function play(s,start,wait) {
+    let p=start;
+    while(s.stock.length && (s.caller<0 || s.finalLeft>0)) {
+      const call=!s.hands[p].length || (!p && s.o.conditional ?
+        (!wait || s.turns>0) : estimate(s,p)<=(!p&&s.plan?.duel?5:revised(s,p)&&s.policy!==4?s.o.newThreshold:s.o.threshold));
+      ++s.turns;
+      if(s.caller<0 && call) {
+        s.caller=p; s.finalLeft=s.hands.length-1;
+      } else {
+        action(s,p);
+        if(s.caller>=0) --s.finalLeft;
+      }
+      p=(p+1)%s.hands.length;
+      if(s.turns>512) fail('Unexpected turn limit');
+    }
+    const scores=s.hands.map(sum);
+    const best=Math.min(...scores),ties=scores.filter(v=>v===best).length;
+    const win=scores[0]===best?1/ties:0;
+    return {win,sole:+(win===1),tie:+(win>0 && win<1),score:scores[0],
+      oppScore:scores.slice(1).reduce((x,y)=>x+y,0)/(scores.length-1),
+      turns:s.turns,matches:s.matches,offered:s.offered,oppCalls:+(s.caller>0),
+      exhausted:+(!s.stock.length),truncated:+(!s.stock.length && s.finalLeft>0),
+      finals:s.caller<0?0:s.hands.length-1-s.finalLeft};
+  }
+  function run(opts,conditional) {
+    const o=setup(opts,conditional),n=o.n;
+    const names=conditional ? ['Call now','Wait one cycle'] : ['Memory','Low/high','Rank-aware','New, no count','New, same cutoff','New, counted','Count for calls only','Count except calls','New, no future matches'];
+    const pairs=conditional?[]:[[5,3],[5,4],[5,8],[2,7],[2,6]];
+    const paired=pairs.map(([a,b])=>({a,b,total:0,squares:0})),wins=new Float64Array(names.length);
+    const sums=names.map(()=>({})),sq=names.map(()=>0),dsq=names.map(()=>0);
+    for(let t=0;t<n;t++) {
+      const d=deal(o,mix(o.seed+Math.imul(t,0x9e3779b9)));
+      let base=0;
+      for(let k=0;k<names.length;k++) {
+        const out=play(state(o,d,conditional ? 2 : k),d.start,k===1);
+        wins[k]=out.win;
+        if(!k) base=out.win;
+        out.delta=out.win-base;
+        for(const key in out) sums[k][key]=(sums[k][key]||0)+out[key];
+        sq[k]+=out.win*out.win; dsq[k]+=out.delta*out.delta;
+      }
+      for(const pair of paired){
+        const delta=wins[pair.a]-wins[pair.b];
+        pair.total+=delta; pair.squares+=delta*delta;
+      }
+    }
+    const se=(ss,m)=>n<2 ? null : Math.sqrt(Math.max(0,(ss/n-m*m)/(n-1)));
+    const rows=sums.map((obj,k)=>{
+      for(const key in obj) obj[key]/=n;
+      return {name:names[k],...obj,se:se(sq[k],obj.win),deltaSE:se(dsq[k],obj.delta)};
+    });
+    if(conditional)return {n,seed:o.seed,rows};
+    const contrasts=paired.map(({a,b,total,squares})=>({from:names[b],to:names[a],
+      delta:total/n,deltaSE:se(squares,total/n)}));
+    return {n,seed:o.seed,rows,contrasts};
+  }
+    // Each branch replays the same deal. Only the focal seat changes.
+  function arena(opts={}){
+    const o=setup({...opts,arena:true,plans:[{steady:true},{steady:true,ranks:true}]},false);
+    const duel=o.players===2&&opts.adapt!==false;
+    if(duel)o.plans[1]={duel:true};
+    const names=['Improved','Steady weights','Challenger','Memory'];
+    const policies=[5,9,10,0],totals=names.map(()=>({})),sq=names.map(()=>0),dsq=names.map(()=>0);
+    const seats=Array(o.players).fill(0),n=o.n;
+    let increment=0,incSq=0;
+    for(let t=0;t<n;t++){
+      const d=deal(o,mix(o.seed+Math.imul(t,0x9e3779b9)));
+      let base=0,steady=0;
+      for(let k=0;k<names.length;k++){
+        const s=state(o,d,policies[k]),out=play(s,d.start,false);
+        if(!k){
+          base=out.win;
+          const scores=s.hands.map(sum),best=Math.min(...scores),ties=scores.filter(v=>v===best).length;
+          scores.forEach((v,j)=>{if(v===best)seats[j]+=1/ties});
+        }
+        if(k===1)steady=out.win;
+        if(k===2){const v=out.win-steady;increment+=v;incSq+=v*v}
+        out.delta=out.win-base;
+        for(const key in out)totals[k][key]=(totals[k][key]||0)+out[key];
+        sq[k]+=out.win*out.win;dsq[k]+=out.delta*out.delta;
+      }
+    }
+    const se=(ss,m)=>n<2?null:Math.sqrt(Math.max(0,(ss/n-m*m)/(n-1)));
+    const rows=totals.map((obj,k)=>{
+      for(const key in obj)obj[key]/=n;
+      return {name:names[k],...obj,se:se(sq[k],obj.win),deltaSE:se(dsq[k],obj.delta)};
+    });
+    return {n,seed:o.seed,rows,duel,seats:seats.map(x=>x/n),rankEffect:duel?null:{delta:increment/n,deltaSE:se(incSq,increment/n)}};
+  }
+
+  const api={arena,compare:o=>run(o,false),call:o=>run(o,true)};
+  root.Sim=api;
+  if(typeof module!=='undefined' && module.exports) {
+    module.exports=api;
+    Object.defineProperty(api,'_test',{value:{mix,ids,pts,sum,setup,deal,state,reveal,mean,
+      freq,worth,matchCredit,choice,race,action,swap,play,estimate,bonus}});
+  }
+})(globalThis);
+</script>
+<script>
+const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],suits=['C','D','H','S'],glyph={C:'♣',D:'♦',H:'♥',S:'♠'};
+const deck=suits.flatMap(s=>ranks.map(r=>r+s)),rank=c=>c.slice(0,-1),suit=c=>c.slice(-1),red=c=>['H','D'].includes(suit(c)),mark=c=>c?rank(c)+glyph[suit(c)]:'?',points=c=>rank(c)==='A'?1:rank(c)==='K'&&red(c)?-1:Math.min(10,Number(rank(c))||10);
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length;
+function inventory(state){
+ const {hero,opponents,dead,top,draw}=state;
+ const seen=[...hero,...opponents.flat(),...dead,top,draw].filter(Boolean);
+ if(seen.some(c=>!deck.includes(c))||new Set(seen).size!==seen.length)throw Error('Use each physical card once.');
+ const unseen=deck.filter(c=>!seen.includes(c)),total=sum(unseen.map(points)),n=unseen.length;
+ const stock=n-[...hero,...opponents.flat()].filter(x=>!x).length;
+ if(stock<0)throw Error('There are fewer unseen cards than hidden slots. Remove some buried cards.');
+ const mu=n?total/n:0;
+ return {seen,unseen,total,n,stock,mu,score:sum(hero.map(c=>c?points(c):mu))};
+}
+function analyze(state){
+ const {hero,opponents,draw,top}=state, pool=inventory(state),{unseen,n,mu,stock,total}=pool;
+ const rows=[],other=opponents.flat().filter(Boolean);
+ function option(c,i){
+  const discards=i<0?[c]:hero[i]?[hero[i]]:unseen;
+  const after=hero.map((x,j)=>j===i?c:x).filter(Boolean);
+  const saves=discards.map(x=>points(x)-points(c));
+  const catchRate=hand=>avg(discards.map(d=>Number(hand.some(x=>rank(x)===rank(d)&&points(x)>0))));
+  rows.push({i,save:avg(saves),better:avg(saves.map(x=>Number(x>0))),worse:avg(saves.map(x=>Number(x<0))),own:catchRate(after),rival:catchRate(other)});
+ }
+ const c=draw||top;
+ if(draw)option(draw,-1);
+ hero.forEach((_,i)=>option(c,i));
+ if(!draw&&stock>0){
+  // Seeing a stock card changes the posterior for every unknown slot.
+  const saves=unseen.map(d=>Math.max(0,...hero.map(x=>(x?points(x):(total-points(d))/(n-1))-points(d))));
+  rows.push({i:-2,save:avg(saves)});
+ }
+ rows.sort((a,b)=>b.save-a.save);
+ return {...pool,rows};
+}
+function atLeastOne(hits,total,k){
+ if(!total||!hits)return 0;
+ let miss=1;
+ for(let i=0;i<Math.min(total,k);i++)miss*=Math.max(0,total-hits-i)/(total-i);
+ return 1-miss;
+}
+if(typeof module!=='undefined')module.exports={inventory,analyze,atLeastOne,deck,points,rank};
+
+const $=q=>document.querySelector(q), main=$('#main'), modal=$('#modal');
+const pages=['Move calculator','Call Cambio','Policy trials','Field guide','Strategy arena'];
+const fresh=(n=4)=>Array(n).fill(null);
+const moveExample=()=>({hero:[null,null,'2C','QD'],draw:'3H',top:'8S',dead:[],opponents:[fresh(),fresh(),fresh()]});
+const callExample=()=>({hero:['AC','2C','3D','4H'],top:'9S',dead:[],opponents:[['8C','2D',null,null],[null,null,null],['AS',null,null]]});
+const defaults=()=>({n:10000,seed:4217,players:4,threshold:8,newThreshold:3,speed:1,oppKnows:2,optional:false,ownRequired:false});
+let page=0,move=moveExample(),end=callExample(),opts=[{},defaults(),defaults(),{},{...defaults(),seed:9137601,adapt:true}],answers=[null,null,null,null,null],openSeats=false,worker;
+const fmt=(x,d=2)=>x.toFixed(d), sign=x=>(x>0?'+':'')+fmt(x),pct=(x,d=1)=>fmt(x*100,d)+'%',change=x=>(x>0?'+':'')+fmt(100*x,2)+' pp';
+const cardtext=c=>'<span class="'+(c&&red(c)?'red':'')+'">'+mark(c)+'</span>';
+const button=(text,action,cls='btn')=>'<button class="'+cls+'" onclick="'+action+'">'+text+'</button>';
+const metric=(k,v)=>'<div><span class="label">'+k+'</span><span class="figure">'+v+'</span></div>';
+function pick(key,i,c,small=false){
+ const action="edit('"+key+"',"+i+")", empty=c===undefined||key==='draw'&&!c;
+ const label=key==='hero'?'Your slot '+(i+1):key==='top'?'Discard':key==='draw'?'Stock draw':'Rival '+(+key+1)+' slot '+(i+1);
+ return '<button aria-label="'+label+', '+(empty?'empty':c?mark(c):'unknown')+'" onclick="'+action+'" class="'+(small?'smallcard':'card '+(empty?'empty':c?'':'back'))+(c&&red(c)?' red':'')+'">'+(empty?'+':!c?'?':small?mark(c):'<span class="pip">'+rank(c)+'</span>'+glyph[suit(c)]+'<span class="pip end">'+rank(c)+'</span>')+'</button>';
+}
+function current(){return page===0?move:end}
+function edit(key,i=0){
+ const s=current(), target=key==='hero'?s.hero:key==='dead'?s.dead:s.opponents[+key],old=target?target[i]:s[key],dead=key==='dead';
+ const taken=[...s.hero,...s.opponents.flat(),s.top,s.draw,...(dead?[]:s.dead)].filter(Boolean);
+ const chosen=new Set(s.dead);
+ modal.innerHTML='<div class="between"><h3 id="dialogTitle">'+(dead?'Buried discards':key==='draw'?'Stock draw':key==='top'?'Top discard':'Choose a card')+'</h3>'+button('Cancel','modal.close()','link')+'</div><p class="helper">'+(dead?'Select every card still buried in the discard pile. Leave out the top card and any picked back up.':'Crossed-out cards are already in use. Choose a suit and rank.')+'</p><div class="picker">'+deck.map(c=>'<button data-id="'+c+'" class="'+(red(c)?'red':'')+'" '+(taken.includes(c)&&c!==old?'disabled':'')+'>'+mark(c)+'</button>').join('')+'</div><div class="actions" id="extras"></div>';
+ const add=(txt,fn,cls='btn')=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.onclick=fn;$('#extras').append(b)};
+ function commit(v){
+  if(dead)s.dead=[...chosen];
+  else if(target){if(v===undefined)target.splice(i,1);else target[Math.min(i,target.length)]=v}
+  else s[key]=v;
+  modal.close();changed();
+ }
+ function paint(){modal.querySelectorAll('[data-id]').forEach(b=>b.classList.toggle('chosen',dead?chosen.has(b.dataset.id):b.dataset.id===old))}
+ modal.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{let c=b.dataset.id;if(!dead)return commit(c);if(chosen.has(c))chosen.delete(c);else chosen.add(c);paint()});
+ if(dead){add('Apply cards',()=>commit(),'primary');add('Clear selection',()=>{chosen.clear();paint()})}
+ else if(target){add('Unknown card',()=>commit(null));if(i<target.length)add('Remove slot',()=>commit())}
+ else if(key==='draw')add('Before drawing',()=>commit(null));
+ paint();modal.showModal();
+}
+function setPlayers(n){const s=current();while(s.opponents.length<n-1)s.opponents.push(fresh());s.opponents.length=n-1;changed()}
+function seats(s){
+ return '<div class="between"><h3>Other players</h3><select aria-label="Players" onchange="setPlayers(+this.value)">'+[2,3,4,5,6].map(n=>'<option value="'+n+'" '+(s.opponents.length===n-1?'selected':'')+'>'+n+' seats</option>').join('')+'</select></div><p class="helper">In turn order. Enter only cards you know. Use ? for hidden cards and remove slots lost to matches.</p>'+s.opponents.map((hand,j)=>'<div class="between seats"><span class="label">Rival '+(j+1)+'</span><div class="actions">'+Array.from({length:Math.min(4,hand.length+1)},(_,i)=>pick(String(j),i,hand[i],true)).join('')+'</div></div>').join('')+'<div class="between minor"><span class="label">Buried discards · '+s.dead.length+'</span>'+button('Edit cards',"edit('dead')",'link')+'</div><div class="pile">'+s.dead.map(c=>'<span>'+cardtext(c)+'</span>').join('')+'</div>';
+}
+function board(s){
+ let v;try{v=inventory(s)}catch{}
+ return '<section class="felt"><div class="between"><h2>Your table</h2>'+(!page?button(s.draw?'Before drawing':'Enter a draw',s.draw?'move.draw=null;changed()':"edit('draw')",'link'):'<span class="note">Before your turn</span>')+'</div><div class="board"><div><span class="label">Your cards</span><div class="slots">'+Array.from({length:4},(_,i)=>pick('hero',i,s.hero[i])).join('')+'</div></div><div class="piles"><div><span class="label">Discard</span>'+pick('top',0,s.top)+'</div>'+(!page?'<div><span class="label">Draw</span>'+pick('draw',0,s.draw)+'</div>':'<p class="note">Call now to freeze<br>your cards.</p>')+'</div></div><div class="stats">'+metric('Est. score',v?fmt(v.score):'—')+metric('Unknown avg.',v&&v.n?fmt(v.mu):'—')+metric('Stock left',v?v.stock:'—')+'</div></section>';
+}
+function countPanel(v,s){
+ const hits=r=>v.unseen.filter(c=>rank(c)===r).length;
+ const wanted=[...new Set(s.hero.filter(x=>x&&points(x)>0).map(rank))],h=sum(wanted.map(hits));
+ return '<section class="panel"><div class="between"><h3>Unseen cards</h3><span class="pill">'+v.n+' cards · '+v.total+' pts</span></div><div class="countgrid">'+ranks.map(r=>'<div class="count"><b>'+r+'</b><em style="width:'+hits(r)*21+'%"></em>'+hits(r)+'</div>').join('')+'</div><div class="between note"><span>'+suits.map(x=>glyph[x]+' '+v.unseen.filter(c=>suit(c)===x).length).join(' &nbsp; ')+'</span><span>Red K × '+v.unseen.filter(c=>rank(c)==='K'&&red(c)).length+'</span></div><p class="helper">'+(wanted.length?'Among '+Math.min(3,v.n)+' random unseen cards, <b>'+pct(atLeastOne(h,v.n,3))+'</b> contain at least one rank you can profitably match ('+wanted.join(', ')+'). Actual discards depend on play.':'No known positive card to match yet.')+'</p><details><summary>See remaining card identities</summary><div class="pile">'+v.unseen.map(c=>'<span>'+cardtext(c)+'</span>').join('')+'</div><p class="helper">Each identity appears once. The pool includes hidden grid cards and stock. All unknown locations are equally likely here. Selective play may make held cards different from stock.</p></details></section>';
+}
+function moveResult(){
+ let v;try{v=analyze(move)}catch(e){return '<div class="alert">'+e.message+'</div>'}
+ const {hero,draw,top}=move,c=draw||top,b=v.rows[0];
+ if(!draw&&!v.stock)return '<section class="panel"><h2>Score now</h2><p class="helper">Stock has run out. Finish the last action and score without recycling.</p></section>';
+ if(!hero.length)return '<section class="panel"><h2>No cards left</h2><p class="helper">Call before taking an action on your next turn. A red king can still beat zero.</p></section>';
+ const label=i=>i===-2?'Draw blind':i===-1?'Discard '+mark(draw):'Replace '+(hero[i]?mark(hero[i]):'unknown');
+ const powers={'7':'peek at one of your cards','8':'peek at one rival card','9':'make a blind swap with a rival','10':'peek at one card on each side and then swap two eligible cards'};
+ const more=draw&&powers[rank(draw)]?' Directly discarding '+mark(draw)+' lets you '+powers[rank(draw)]+'.':'';
+ const summary=(b.i===-2?'Choose the best replacement or pass after seeing the draw.':b.i===-1?'Keep your current grid.':(draw?'Put ':'Take ')+mark(c)+' in place of '+(hero[b.i]?mark(hero[b.i]):'a hidden card')+'.')+' '+(b.save>=0?'Save <b>'+fmt(b.save)+'</b>':'Add <b>'+fmt(-b.save)+'</b>')+' points on average before matches and powers.';
+ const rows=v.rows.filter((r,i,a)=>a.findIndex(x=>label(x.i)===label(r.i))===i);
+ return '<section class="panel"><div class="callout"><span class="label">Best immediate score</span><h2>'+label(b.i)+'</h2><p>'+summary+'</p></div><div class="tablehead between"><h3>Compare moves</h3><span class="note">Points saved</span></div><table><thead><tr><th>Choice</th><th>Avg.</th><th>Better</th><th>Worse</th></tr></thead><tbody>'+rows.map(r=>'<tr class="'+(Math.abs(r.save-b.save)<1e-9?'best':'')+'"><td>'+label(r.i)+'</td><td>'+sign(r.save)+'</td>'+(r.i===-2?'<td>—</td><td>—</td>':'<td>'+pct(r.better)+'</td><td>'+pct(r.worse)+'</td>')+'</tr>').join('')+'</tbody></table><p class="helper">Better and worse compare your score with keeping the grid unchanged. The rest are ties.'+(!draw?' Blind value averages the best choice after each draw.':'')+more+'</p><details open><summary>Who could match the discard?</summary><table><thead><tr><th>Move</th><th>You</th><th>Known rival</th></tr></thead><tbody>'+rows.filter(r=>r.i!==-2).map(r=>'<tr><td>'+label(r.i)+'</td><td>'+pct(r.own)+'</td><td>'+pct(r.rival)+'</td></tr>').join('')+'</tbody></table><p class="helper">Chance the discard matches a positive card you can identify after replacement, including the new card. Rivals may know other cards. A red king is never counted as a profitable toss. Only the fastest eligible player removes one.</p></details><details><summary>How the math works</summary><p class="note">Subtract the incoming value from the outgoing value. For a hidden slot use the unseen mean'+(v.n?' ('+v.total+' ÷ '+v.n+')':'')+'. A stock draw can be discarded for zero immediate savings. Before drawing, remove each possible draw from the unseen pool, recalculate the best action, then average. These are exact averages for uniformly mixed unseen cards. Tied choices share the green marker.</p></details></section>'
+}
+function arenaResults(d){
+ if(!d)return '<section class="panel"><h2>Ready to compare</h2><p class="helper">Each rival uses the improved counted strategy. Run the new settings to compare your choices on matching deals.</p>'+button('Run paired deals','run()','primary wide')+'</section>';
+ const [a,b,c,m]=d.rows, margin=r=>fmt(196*r.deltaSE,2),delta=r=>change(r.delta)+' ± '+margin(r),lead=Math.abs(c.delta)<=1.96*c.deltaSE?'No clear advantage':c.delta>0?'Challenger leads':'Improved strategy leads';
+ const bar=(r,i)=>`<div class="arenaBar"><b>${r.name}</b><div><i style="width:${100*r.win/(Math.max(...d.rows.map(x=>x.win))||1)}%;background:${i===2?'#187156':'#afbeb1'}"></i></div><strong>${pct(r.win,2)}</strong></div>`;
+ return `<section class="panel"><div class="callout"><span class="label">${d.n.toLocaleString('en-US')} paired deals · Seed ${d.seed}</span><h2>${lead}</h2><p>Changing only your strategy moved split-win credit from <b>${pct(a.win,2)}</b> to <b>${pct(c.win,2)}</b>. The paired change was <b>${delta(c)}</b> at 95% confidence.</p></div>
+ <h3>Against improved opponents</h3><div class="minor">${d.rows.map(bar).join('')}</div>
+ <p class="helper">Each bar shows your share of wins in a separate replay. A two-way tie earns half a win. All rivals use “New, counted” from Policy trials.</p>
+ <hr><h3>Where the edge comes from</h3>
+ ${d.duel?`<p class="helper">The heads-up challenger keeps the improved card choices and calls at 5. Its only change from the baseline is the call cutoff, currently ${opts[4].newThreshold} for the baseline. Turn off the heads-up adjustment to test the multiplayer strategy.</p>`:`<table><thead><tr><th>Change</th><th>Paired gain ± 95%</th></tr></thead><tbody><tr><td>Keep match value steady</td><td>${delta(b)}</td></tr><tr><td>Then vary it by rank</td><td>${delta(d.rankEffect)}</td></tr></tbody></table><p class="helper">“Steady weights” keeps the original match factors until someone calls. The challenger also changes the factors for individual ranks.</p>`}
+ <table class="minor"><thead><tr><th>Strategy</th><th>Sole win</th><th>Tie</th><th>Score</th><th>Tosses</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td>${r.name}</td><td>${pct(r.sole)}</td><td>${pct(r.tie)}</td><td>${fmt(r.score)}</td><td>${fmt(r.matches)}</td></tr>`).join('')}</tbody></table>
+ <p class="helper">Score and successful tosses are averages per deal. More first-place finishes can come with a higher average score.</p></section>
+ <section class="panel footspace"><h3>When everyone plays improved</h3><div class="seatGrid">${d.seats.map((x,i)=>metric(i?'Seat '+(i+1):'Your seat',pct(x,2))).join('')}</div>
+ <p class="helper">${opts[4].speed===1?'Equal race speeds give each seat the same expected share of '+pct(1/d.seats.length,2)+'.':'All players use the same strategy here, but your race speed differs.'} The first player varies by deal. The table averaged ${fmt(a.turns)} turns, including the call.</p>
+ <details><summary>Reading the results</summary><p class="note">The same initial hands, stock order, first seat and race draws by action number are used in each replay. Each seat counts only cards it observed. Margins use 1.96 times the standard error of within-deal differences, in percentage points (pp). These measure sampling variation only. Memory retains its original cutoff of 8. Stock ran out in ${pct(a.exhausted,2)} of baseline games.</p></details>
+ ${button('Save trial data','save()','link footspace')}</section>`
+}
+function arenaNotes(){
+ return `<section class="panel"><span class="label">How to play the challenger</span><h3 class="minor">Count by rank until the call</h3>
+ <p class="note">In a group, keep considering possible matches even after several rounds. Give extra weight to 9s and 10s that still have matching copies out. If all the others are gone, treat the card at its full point cost.</p>
+ <p class="helper">Once someone calls, reduce the value of future matches as the remaining turns run out. With only two players, try calling earlier instead.</p>
+ <details><summary>Inspect the decision weights</summary><p class="note">Each unseen copy multiplies the card’s replacement priority by one minus its factor. These are tuned preferences, not probabilities. A lower priority makes a card more attractive to keep.</p>
+ <table><thead><tr><th>Card</th><th>Factor</th></tr></thead><tbody>${[['A–3','0'],['4–6','0.35'],['7–8','0.45'],['9–10','0.75'],['J / Q','0.55'],['Black king','0.40']].map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')}</tbody></table>
+ <p class="helper">Red kings stay at −1. After a call, multiply the factors by the number of seats due after yours divided by 12. Other pickup, power and race rules match the improved player.</p></details></section>
+ <section class="panel"><h3>Replay the study</h3><p class="helper">On three separate sets of 100,000 four-seat deals, the challenger earned 27.81%, 28.10% and 27.65% credit. The first test used seed 9137601 and the repeats used 6517129 and 4195279. The strategies were tuned on separate deals.</p>
+ <p class="helper">The group strategy lost 4.59 percentage points heads-up in 25,000 deals. After switching to the earlier call, the two-player version gained 1.17 and 0.95 points on fresh tests. These results apply to the modeled opponents.</p>
+ <div class="actions footspace">${button('Four seats','replayArena(4)')}${button('Heads up','replayArena(2)')}</div></section>`
+}
+function replayArena(players){opts[4]={...defaults(),players,n:100000,seed:players===2?22501403:9137601,adapt:true};changed();run();window.scrollTo(0,0)}
+function settings(){
+ const o=opts[page];
+ const field=(k,label,values)=>'<label>'+label+(values?'<select aria-label="'+label+'" onchange="setting(\''+k+'\',+this.value)">'+values.map(v=>'<option value="'+v+'" '+(o[k]===v?'selected':'')+'>'+(k==='speed'?(v?v+'×':'No bids'):v.toLocaleString('en-US'))+'</option>').join('')+'</select>':'<input type="number" min="0" max="4294967295" value="'+o[k]+'" onchange="setting(\''+k+'\',this.valueAsNumber)">')+'</label>';
+ const check=(k,label)=>'<label class="checks"><input type="checkbox" '+(o[k]?'checked':'')+' onchange="setting(\''+k+'\',this.checked)">'+label+'</label>';
+ if(page===4)return '<section class="panel"><h3>Matchup settings</h3><div class="settings">'+field('players','Seats',[2,3,4,5,6])+field('newThreshold','Improved call cutoff',[0,1,2,3,4,5,6,7,8,9,10])+field('speed','Your race weight',[0,.5,1,2,4])+field('n','Paired deals',[1000,10000,25000,50000,100000])+field('seed','Seed')+'</div>'+(o.players===2?check('adapt','Heads-up adjustment · call at 5'):'')+check('ownRequired','10 must swap one own and one rival card')+check('optional','10 may decline to swap')+'<p class="helper">Your race weight stays fixed across strategies. Each rival has weight 1. The challenger shares the improved call cutoff unless the heads-up adjustment is on.</p>'+button('Run '+o.n.toLocaleString('en-US')+' deals','run()','primary wide')+'</section>';
+ return '<section class="panel"><h3>Trial settings</h3><div class="settings">'+(page===2?field('players','Seats',[2,3,4,5,6]):field('oppKnows','Cards each rival knows',[0,1,2,3,4]))+field('threshold',page===2?'Original call cutoff':'Rivals call at or below',Array.from({length:21},(_,i)=>i))+(page===2?field('newThreshold','New call cutoff',Array.from({length:21},(_,i)=>i)):'')+field('speed','Your race weight',[0,.5,1,2,4])+field('n','Paired deals',[1000,10000,50000,100000])+field('seed','Seed')+'</div>'+check('ownRequired','10 must swap one own and one rival card')+check('optional','10 may decline to swap')+'<p class="helper">'+(page===1?'Rivals know the first slots from the left, up to their hand size. You know only the faces shown. ':'Each seat starts with two private peeks. ' )+'Rivals have race weight 1. At 2×, you win ⅔ of two-way races.</p>'+button('Run '+o.n.toLocaleString('en-US')+' deals','run()','primary wide')+'</section>';
+}
+function setting(k,v){opts[page][k]=v;changed()}
+function stop(){if(worker){worker.terminate();worker=null}}
+function changed(){stop();answers[page]=null;render()}
+function run(){
+ stop();const section=$('#result'),call=page===1,o={...opts[page],...(call?end:{})};
+ try{
+ if(call){const pool=inventory(end);if(!pool.stock)throw Error('Stock is empty. Score immediately under the default rule.');if(!end.hero.length)throw Error('An empty grid calls automatically. Add a slot to compare waiting.')}
+ if(!Number.isInteger(o.seed)||o.seed<0||o.seed>4294967295)throw Error('Use an integer seed from 0 to 4294967295.');
+ section.innerHTML='<div class="panel loading"><h3>Playing paired deals…</h3><div class="progress"><i></i></div></div>';
+ const done=data=>{answers[page]=data;stop();section.innerHTML=results(data)};
+ const fail=e=>{section.innerHTML='<div class="alert"></div>';section.firstChild.textContent=e.message;stop()};
+ const cfg={kind:call?'call':page===4?'arena':'compare',o};
+ const slow=()=>{try{done(Sim[cfg.kind](o))}catch(e){fail(e)}};
+ try{
+ const src=$('#engine').textContent+'\nonmessage=e=>{let {kind,o}=e.data;postMessage(Sim[kind](o))}';
+ const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+ worker.onmessage=e=>done(e.data);worker.onerror=e=>{e.preventDefault();stop();slow()};worker.postMessage(cfg);
+ }catch{slow()}
+ }catch(e){section.innerHTML='<div class="alert">'+e.message+'</div>'}
+}
+function policyResults(data){
+ const {rows:r,contrasts:c}=data,t=r[5],edge=t.delta,clear=Math.abs(edge)>1.96*t.deltaSE;
+ const title=clear?(edge>0?'New strategy leads memory':'Memory leads the new strategy'):'No clear edge over memory';
+ const diff=d=>change(d.delta)+' ± '+fmt(196*d.deltaSE,2);
+ const stat=(d)=>'<td>'+diff(d)+'</td>';
+ const row=(i)=>'<tr class="'+(i===5?'best':'')+'"><td>'+r[i].name+'</td><td>'+pct(r[i].win,2)+'</td><td>'+fmt(r[i].score)+'</td><td>'+fmt(r[i].matches)+'</td></tr>';
+ const details=r.map((d,i)=>'<tr><td>'+d.name+'</td><td>'+pct(d.sole,2)+'</td><td>'+pct(d.tie,2)+'</td><td>'+pct(1-d.tie-d.sole,2)+'</td><td>'+fmt(d.offered)+'</td></tr>').join('');
+ const delta=r.map((d,i)=>'<tr><td>'+d.name+'</td><td>'+pct(d.win,2)+' ± '+fmt(d.se*196,2)+'</td><td>'+(i?diff(d):'—')+'</td></tr>').join('');
+ const tableHeader='<table><thead><tr><th>Strategy</th><th>Credit</th><th>Score</th><th>Tosses</th></tr></thead><tbody>';
+ return `<section class="panel"><div class="callout"><span class="label">${data.n.toLocaleString('en-US')} paired deals · Seed ${data.seed}</span>
+ <h2>${title}</h2><p>Against the same memory opponents, the new counted strategy changes your credit by <b>${diff(t)}</b> versus memory. Switching on rank counts alone changes it by <b>${diff(c[0])}</b> within the new strategy.</p></div>
+ <h3>Who finishes first?</h3>${tableHeader}${[0,1,2,3,4,5].map(row).join('')}</tbody></table>
+ <p class="helper">Credit splits ties for lowest score. Score and successful tosses are averages per game. “Same cutoff” uses the original call threshold with all other new decisions in place.</p>
+ <hr><h3>What changed the result?</h3><table><thead><tr><th>One change at a time</th><th>Credit change ± 95%</th></tr></thead><tbody>
+ <tr><td>Track actual ranks</td>${stat(c[0])}</tr><tr><td>Use the revised call cutoff</td>${stat(c[1])}</tr><tr><td>Value future matches</td>${stat(c[2])}</tr></tbody></table>
+ <p class="helper">Each row compares the complete new strategy with a version missing that change. The effects overlap. Do not add them. Margins are approximate 95% intervals in percentage points (pp), paired by deal. They cover sampling noise only.</p>
+ <details><summary>Why did the original counter lose?</summary>
+ <p class="note">The original counter applied the unseen mean to hidden slots. Rivals tend to keep low cards, so the unseen pool can be cheaper than your own untouched cards. On 100,000 reference deals, your hidden slots averaged 6.16 points at pre-call decisions. The unseen mean averaged 5.80. Memory used 6.12.</p>
+ <p class="helper">These controls switch counting on for different parts of the original player. Both keep the original call threshold.</p>
+ ${tableHeader}${[0,6,7,2].map(row).join('')}</tbody></table>
+ <p class="helper">Adding counting to call decisions with all other counting active changes credit by ${diff(c[3])}. Adding it to the other decisions with call counting active changes credit by ${diff(c[4])}.</p></details>
+ <details><summary>All nine strategies and margins</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Credit ± 95%</th><th>vs. memory</th></tr></thead><tbody>${delta}</tbody></table></div>
+ <p class="helper">“New, no future matches” keeps immediate race opportunities, but gives no extra value to future rank matches. The no-count control tracks the size of the unseen pool only.</p></details>
+ <details><summary>Outright wins, first-place ties and bids</summary><div class="scroll"><table><thead><tr><th>Strategy</th><th>Win</th><th>Tie</th><th>Loss</th><th>Bids</th></tr></thead><tbody>${details}</tbody></table></div></details>
+ ${button('Save trial data','save()','link footspace')}</section>`
+}
+function policyNotes(){
+ return `<section class="panel"><span class="label">At the table · Worked example</span><h3 class="minor">When should you keep a queen?</h3>
+ <p class="note">You know 2♣ and Q♦ and have two hidden cards. The top discard is 8♠ and you draw 3♥ early in a four-player game.</p>
+ <table><thead><tr><th>Other queens</th><th>Original</th><th>New, counted</th></tr></thead><tbody>
+ <tr><td>All three unseen</td><td>Replace Q♦</td><td>Replace hidden</td></tr>
+ <tr><td>All three buried</td><td>Replace Q♦</td><td>Replace Q♦</td></tr></tbody></table>
+ <p class="helper">Replacing Q♦ always saves seven points immediately. With three queens still unseen, the new player keeps a chance to toss Q♦ and learns a hidden slot by replacing it. With no queens left to trigger that race, the sure saving wins.</p>
+ <details><summary>Exact example setup</summary><p class="note">This is the fifth action, with equal race weights and no caller. The four buried cards are 6♣, 5♦, 4♠ and 7♠ in the first case, or Q♣, Q♥, Q♠ and 7♠ in the second. Each rival has four hidden cards. The move calculator always optimizes immediate savings.</p></details></section>
+ <section class="panel"><h3>How to reproduce the test</h3><p class="helper">Use the reference run to replay 100,000 deals with seed 20261220. Each seat starts with two private peeks. The first seat is randomized. All nine strategies face the same three memory players on the same deals and race draws. Only your decisions change.</p>
+ ${button('Run reference deals','referenceRun()','btn wide')}
+ <p class="helper">The study used separate deals for tuning. Two more 100,000-deal runs with seeds 90210761 and 610552 gave the new player 47.83% and 47.76% credit. With your bids disabled in a separate test, the advantage over memory was indistinguishable from zero.</p>
+ </section>`
+}
+function referenceRun(){opts[2]={...defaults(),seed:20261220,n:100000};changed();run();$('#result').scrollIntoView({block:'start'})}
+function policyModel(){
+ return `<section class="panel"><h3>How the strategies play</h3><p class="helper">Rivals always use the original memory strategy. Everyone tracks observed positions and only bids on known, positive cards. Nobody can read another player’s private peeks.</p>
+ <details open><summary>New strategy</summary><p class="note">Value an unknown at 6.12. Give a known high card a lower replacement priority when other copies could still come out. Favor clearing unknown slots on swaps. Be pickier about taking a public discard, consider 9 and 10 powers, and normally wait for an estimated 3 or less to call.</p>
+ <p class="helper">The no-count version uses a generic estimate of remaining copies. The counted version tracks every observed identity once and checks how many of each rank remain. Both keep the same assumptions about unknown points.</p></details>
+ <details><summary>Exact decision weights</summary><p class="note">These are tuning choices, not measured match probabilities. A positive known card worth v gets weight v × (1 − f) to the power of the unseen copy count, with v outside the exponent. The factor f starts at 0.50 for values of 7 or more and 0.10 otherwise, multiplied by the larger of 0.25 and 1 − actions ÷ (6 × seats). After a call, multiply the starting factor by the number of turns after yours divided by 12 instead. With bidding off, use face points. Keep red kings at −1.</p>
+ <p class="helper">No-count uses 3 × unseen cards ÷ 51 copies and a 1/13 chance of any rank. Counted uses actual unseen copies and their fraction of the unseen pool. Add the best single immediate self-toss at its adjusted weight, averaged over ranks for a hidden ejection. Ignore race competition in this estimate. Races still resolve by weight.</p>
+ <p class="helper">Take the top only above 6 adjusted points of gain, or 4 in a final turn. For a direct 9 discard, add the best estimated own-for-rival swap gain. For a 10, use the positive part of that gain plus one for the peeks when both sides have targets. Swaps prioritize giving away an unknown above a known ten. Calls use ordinary points and the selected threshold.</p></details>
+ <details><summary>Original strategies</summary><p class="note">Memory uses 6.12 and 1/13 per rank. Low/high uses separate averages for red kings and A–5 versus everything else. Rank-aware uses remaining points and exact rank frequencies. The original players take a discard above 2 projected points, include immediate self-matches, and ignore future tosses and power value when choosing. The call simulator still uses the original rank-aware continuation.</p></details>
+ <p class="helper">Results apply to these automated players and rules. Human opponents may keep different cards, miss races, adapt or call sooner.</p></section>`
+}
+function results(data){
+ if(page===4)return arenaResults(data);
+ if(page===2&&data)return policyResults(data);
+ const call=page===1;
+ if(!data)return '<section class="panel"><h2>'+(call?'Call now or wait?':'Compare three strategies')+'</h2><p class="helper">'+(call?'Calling protects your entire grid. Waiting means taking one normal turn and calling next time if no rival calls first.':'Replay the same deals with the original and revised strategies. Your rivals use the memory strategy in every game.')+'</p>'+button('Run paired trials','run()','primary wide')+'</section>';
+ const rows=data.rows,a=rows[0],b=rows[1],ci=r=>1.96*r.deltaSE;
+ const verdict=call?(Math.abs(b.delta)<=ci(b)?'No clear edge':b.delta<0?'Call now':'Wait one cycle'):'Counting vs. memory';
+ const c=rows[2];
+ const message=call?'Waiting changes your split-win credit by <b>'+change(b.delta)+'</b> (95% interval '+change(b.delta-ci(b))+' to '+change(b.delta+ci(b))+').':'Rank-aware play changes split-win credit by <b>'+change(c.delta)+'</b> versus memory. These results apply to the decision rules below.';
+ const table=(heads,fn)=>'<div class="scroll"><table><thead><tr><th>Strategy</th>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+r.name+'</td>'+fn(r,i).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return '<section class="panel"><div class="callout"><span class="label">'+data.n.toLocaleString('en-US')+' paired deals · Seed '+data.seed+'</span><h2>'+verdict+'</h2><p>'+message+'</p></div><h3>Finishing first</h3>'+table(['Credit','Sole win','Tie','Loss'],r=>[pct(r.win,2),pct(r.sole),pct(r.tie),pct(1-r.sole-r.tie)])+'<p class="helper">Credit splits first-place ties evenly. A two-way tie counts as half a win. Loss includes every finish above the lowest score.</p><hr><h3>Sampling uncertainty</h3>'+table(['Credit ± 95%','Change vs. first row'],(r,i)=>[pct(r.win,2)+' ± '+fmt(r.se*196,2),i?change(r.delta)+' ± '+fmt(ci(r)*100,2):'—'])+'<p class="helper">Approximate 95% margins in percentage points (pp). Differences use the same shuffled deals. They measure sampling noise only. Rare outcomes and zero margins can be misleading.</p><hr><h3>Scores and matches</h3>'+table(['You','Rival avg.','Bids','Won'],r=>[fmt(r.score),fmt(r.oppScore),fmt(r.offered),fmt(r.matches)])+'<p class="helper">Per deal, lower scores win. Bids and successful tosses count only yours.'+(call?' Calling locks your grid and ends your bids. Each of the '+end.opponents.length+' other seats gets one last turn unless stock runs out. A rival calls first in '+pct(b.oppCalls)+' of waiting trials.':'')+'</p><details><summary>How games ended</summary>'+table(['Rival calls','Final turns','Stock out','Cut short'],r=>[pct(r.oppCalls),fmt(r.finals),pct(r.exhausted),pct(r.truncated)])+'<p class="helper">Final turns are the average number of completed responder turns. Cut short counts stock exhaustion with responses still due.</p></details>'+button('Save trial data','save()','link footspace')+'</section>';
+}
+function save(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({version:3,mode:page===1?'call':page===4?'arena':'compare',settings:{...opts[page],...(page===1?{...end,players:end.opponents.length+1}:{})},results:answers[page]},null,2)],{type:'application/json'}));a.href=url;a.download='Cambio-'+(page===1?'call':page===4?'arena':'policies')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function model(){
+ if(page===4)return "";
+ if(page===2)return policyModel();
+ return '<section class="panel"><h3>How the seats play</h3><p class="helper">'+(page===1?'You use the original rank-aware decisions. Rivals use memory. Unknown slots and stock are dealt together without replacement. Only entered discards are out of play. Omitted discards make the modeled stock larger. These are synthetic snapshots with no inference from past choices. Waiting gives rivals a chance to call first and leaves you open to swaps. If no one calls first, take one turn, let the table play around, then call before your next action.':'Each deal uses a random starting seat. Only your strategy changes. All rivals play memory. Each strategy gets identical starting hands, stock order and race randomness by action number. Everyone calls before acting when their estimated score is at or below the selected cutoff.')+'</p><details open><summary>Three estimates for unknown cards</summary><p class="note"><b>Memory</b> remembers seen positions and uses 6.12 points for any unknown and 1/13 per rank.</p><p class="helper"><b>Low/high</b> tracks remaining red kings and A–5 as low (mean 58/22), and all others as high (260/30). Rank probabilities assume the original mix within each group.</p><p class="helper"><b>Rank-aware</b> uses the remaining point total and exact counts by rank, separating king colors for points. This improves the arithmetic, but decisions still use simple rules.</p></details><details><summary>Pickup, powers and race decisions</summary><p class="note">Take the discard if projected savings exceed 2. Otherwise draw, then choose the largest projected savings, favoring a pass on ties. The projection adds the value of a potential immediate self-match, ignoring competition when choosing. Races resolve separately. Players do not plan ahead for powers.</p><p class="helper">Peek at the first unseen eligible card. For swaps, give away the highest estimated own card for the lowest estimated rival card. A mandatory broad 10 with no positive gain prefers moving two rival cards or two own cards when possible. Public swaps carry known identities with them. Private peeks stay private.</p></details><p class="helper">Estimates describe these policies only. They do not predict human win rates or establish optimal play.</p></section>';
+}
+function reset(){
+ if(page===4){opts[4]={...defaults(),seed:9137601,adapt:true};changed();run();return}
+ if(page===0){move=moveExample();openSeats=false}
+ if(page===1)end=callExample();
+ if(page===1||page===2)opts[page]=defaults();
+ changed();if(page===1||page===2)run();
+}
+function tryCall(){end=JSON.parse(JSON.stringify(move));delete end.draw;answers[1]=null;go(1)}
+function preset(c){end=callExample();end.top=c;changed();run()}
+const hashes=['moves','call','trials','guide','arena'];
+function go(i){if(location.hash!=='#'+hashes[i])history.replaceState(null,'','#'+hashes[i]);page=i;stop();render();window.scrollTo(0,0);if((i===1||i===2||i===4)&&!answers[i])run()}
+function render(){
+ $('nav').innerHTML=[0,1,2,4,3].map(i=>button(pages[i],'go('+i+')',page===i?'active':'')).join('');
+ const titles=['What should I replace?','Should I call Cambio?','Does counting help?','At the table','Can you beat the improved table?'];
+ const subs=['Select a card to change it. Use ? for a hidden card and + to add a slot.','Compare calling before your turn with playing one more cycle.','Compare the original players and isolate the value of counting in the new strategy.','A quick reference for Calder’s house rules and the decisions that matter.','Replay identical deals against rivals who all use the improved rank-aware strategy.'];
+ main.innerHTML='<div class="intro between"><div><h1>'+titles[page]+'</h1><p>'+subs[page]+'</p></div><div class="actions">'+(page===1?button('9♠ example',"preset('9S')")+button('K♥ example',"preset('KH')"):'')+(page===3?button('Print guide','window.print()'):button(page===2||page===4?'Reset settings':'Reset example','reset()','link'))+'</div></div>';
+ if(page===3){main.innerHTML+=guide();return}
+ const s=current();
+ let left=page===2||page===4?'':board(s);
+ if(page===0)left+='<section class="panel"><details style="border:0;margin:0;padding:0" ontoggle="openSeats=this.open" '+(openSeats?'open':'')+'><summary>Rivals &amp; buried discards · '+(1+s.opponents.length)+' seats</summary><div>'+seats(s)+'</div></details></section>';
+ if(!page&&!s.draw)left+=button('Test calling with this table','tryCall()','btn');
+ if(!page){try{left+=countPanel(inventory(s),s)}catch{}}
+ if(page===1)left+='<section class="panel">'+seats(s)+'</section>';
+ if(page)left+=settings();
+ if(page===2)left+=policyNotes();
+ if(page===4)left+=arenaNotes();
+ main.innerHTML+='<div class="grid"><div class="stack">'+left+'</div><div class="stack">'+(page?'<div id="result" aria-live="polite">'+results(answers[page])+'</div>'+model():moveResult())+'</div></div>';
+}
+function guide(){return `<div class="guide">
+<section class="panel"><span class="label">01 &nbsp;·&nbsp; Score low</span><h2>Remember the high cards</h2>
+<p>Four cards each. Privately peek at your nearest two. Keep track of their positions through swaps. A new hidden card averages <b>6.12</b> before you see anything.</p>
+<table><tbody><tr><td>Red K</td><td>−1</td></tr><tr><td>A</td><td>1</td></tr><tr><td>2 through 10</td><td>Face value</td></tr><tr><td>J, Q, black K</td><td>10</td></tr></tbody></table>
+<p>One 52-card deck, no jokers. The deck totals 318. Count each seen identity once, even if it moves or returns to the pile.</p>
+<h3>Choose your turn</h3><p>Call before any action, take the discard to replace one card, or draw blind. Replace a card with the draw or discard the draw itself. A replaced card goes on the pile.</p>
+<p><b>Example</b> &nbsp; With 2♣, Q♦, two unknowns, 8♠ up and 3♥ drawn, replace Q♦ to save 7. An unknown saves 3.15 on average, with an 18.75% chance of raising your score. Before drawing, taking 8♠ saves 2 against the queen. Blind play averages 3.92 saved before powers and races.</p></section>
+<section class="panel"><span class="label">02 &nbsp;·&nbsp; Discards</span><h2>Watch the rank</h2>
+<p>Only the first player to match removes one card from their own grid. A queen matches a queen, never a jack or 10. All kings match. Tossing a red king raises your score by one.</p>
+<p>In the 3♥ example, replacing an unknown could turn up one of three unseen queens. That <b>3/48</b> chance gives you a shot at tossing Q♦ if you win the race. Your 2 and the new 3 can also match.</p>
+<h3>Power cards</h3><p>Only a stock card discarded directly activates a power. Pickups, ejected cards and match tosses never activate one.</p>
+<table><tbody><tr><td>7</td><td>Peek at one own card</td></tr><tr><td>8</td><td>Peek at one rival card</td></tr><tr><td>9</td><td>Blind swap, yours for a rival’s</td></tr><tr><td>10</td><td>Peek at one own and one rival card,<br>then swap any two eligible cards</td></tr></tbody></table>
+<p>The 10 can move cards you did not inspect, including two rivals’ cards or two of your own. Use the settings to require an own-for-rival exchange or to make the swap optional.</p></section>
+<section class="panel"><span class="label">03 &nbsp;·&nbsp; Endgame</span><h2>Check the pickup before calling</h2>
+<p>A call immediately protects your grid. You take no turn and cannot match. Everyone else gets one last turn. A low score can still lose to a short hand.</p>
+<p><b>Try the two call presets.</b> You hold A♣, 2♣, 3♦, 4♥. Rival 1 shows 8♣ and 2♦ plus two unknowns, rival 2 has three unknowns, and rival 3 has A♠ plus two unknowns. Each knows their first two cards.</p>
+<table><thead><tr><th>Top card</th><th>Call credit</th><th>Wait credit</th></tr></thead><tbody><tr><td>9♠</td><td>36.53%</td><td>28.64%</td></tr><tr><td>K♥</td><td>29.06%</td><td>52.36%</td></tr></tbody></table>
+<p>On 9♠, waiting improves your average score from 10 to 8.95 but reduces win credit by 7.89 ± 0.49 percentage points. On K♥, replacing 4♥ saves five and denies the next seat the pickup. Waiting gains 23.30 ± 0.46 percentage points of win credit.</p>
+<p>With 9♠, increasing the rivals’ call cutoff from 8 to 12 shrinks the decision to a statistical tie (wait +0.42 ± 0.52 pp). Use 8 as a starting point for experiments.</p></section>
+<section class="panel"><span class="label">04 &nbsp;·&nbsp; Policy trials</span><h2>Count opportunities to match</h2>
+<p>The original counter treated your hidden slots like all unseen cards, including low cards rivals chose to keep. It undervalued hidden slots and gave up too many opportunities to match. The new player keeps the 6.12 estimate and uses rank counts to decide which cards could still be tossed.</p>
+<table><thead><tr><th>Four seats</th><th>Credit</th><th>Tosses per game</th></tr></thead><tbody><tr><td>Memory</td><td>25.02%</td><td>1.23</td></tr><tr><td>Original rank-aware</td><td>23.73%</td><td>1.15</td></tr><tr><td>New, no count</td><td>46.60%</td><td>1.89</td></tr><tr><td>New, counted</td><td>47.66%</td><td>1.92</td></tr></tbody></table>
+<p>The new player gained 22.64 ± 0.36 percentage points over memory. Exact rank counts added 1.06 ± 0.17 points over the same new strategy using generic match estimates. Most of the gain came from how it played.</p>
+<p>Policy results use 100,000 paired deals, seed 20261220, call cutoffs 8 for original players and 3 for revised players. The call examples use 50,000 deals, seed 4217. Both use four seats, memory rivals, equal weights and a mandatory broad 10. Margins show approximate 95% sampling uncertainty.</p></section>
+<section class="panel" style="grid-column:1/-1"><span class="label">05 &nbsp;·&nbsp; Table conventions used here</span><h3>Confirm these with your group</h3><p>One opening upcard, no opening race. The discarder can race. Only correct, known, positive-value bids are modeled, so wrong-match penalties never arise. Choose one winner in proportion to race weights. The toss becomes the new top card, with no chain. Resolve the original power after the race.</p><p>Frozen callers cannot be peeked at, swapped or otherwise changed. Skip impossible effects. Empty hands call at their next opportunity or skip a final turn. Finish the action that empties stock, then score immediately without recycling. Lowest score wins, no failed-call penalty. The calculator treats all unseen cards as uniformly mixed. The call simulator conditions only on entered cards and hand sizes, without reconstructing the play history.</p></section></div>`}
+function loadTab(){const i=hashes.indexOf(location.hash.slice(1));if(i>=0)go(i);else render()}
+window.addEventListener('hashchange',loadTab);
+loadTab();
+
+</script></html>
